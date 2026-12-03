@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İstanbul Gezi Rehberi - Gezilecek Yerler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Üst Başlık ve Ana Navigasyon -->
+  <header id="ana-baslik">
+    <div class="ust-kapsayici">
+      <div class="site-kimlik">
+        <h1>İstanbul Gezi Rehberi</h1>
+        <p>Gezilecek Yerler, Ulaşım Tablosu ve Görsel Kaynakçası</p>
+      </div>
+      <button type="button" id="menu-dugmesi" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+      <nav id="ana-menu" aria-label="Ana Sayfa Menüsü">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="gezilecek-yerler.html" class="aktif">Gezilecek Yerler</a>
+        <a href="gezi-plani.html">Gezi Planı ve İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sayfa İçi Hızlı Gezinme -->
+  <div class="alt-nav">
+    <div class="alt-nav-ic">
+      <span class="alt-nav-baslik">Sayfa İçi Gezinme:</span>
+      <a href="#mekan-listesi">Mekan Filtreleme</a>
+      <a href="#ulasim-tablosu">Ulaşım ve Süre Tablosu</a>
+      <a href="#kaynakca">Görsel ve Medya Kaynakçası</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Kategoriye Göre Mekan Filtreleme ve Favoriler (JS Etkileşimi 1 & 4) -->
+    <section id="mekan-listesi" class="bolum">
+      <h2>Gezilecek Yerler</h2>
+      <p>Aşağıdaki kategori butonlarını kullanarak İstanbul'daki önemli noktaları filtreleyebilir ve ilginizi çeken mekanları favorilerinize ekleyebilirsiniz.</p>
+
+      <div class="filtre-cubugu" role="group" aria-label="Mekan Kategori Filtresi">
+        <button type="button" class="buton-ikincil filtre-buton secili" data-kategori="tumu">Tümü</button>
+        <button type="button" class="buton-ikincil filtre-buton" data-kategori="tarihi">Tarihi Yapılar</button>
+        <button type="button" class="buton-ikincil filtre-buton" data-kategori="manzara">Boğaz ve Manzara</button>
+        <button type="button" class="buton-ikincil filtre-buton" data-kategori="kultur">Kültür ve Çarşı</button>
+      </div>
+
+      <div class="durum-cubugu">
+        <span id="filtre-sayac">Gösterilen mekan sayısı: 6</span>
+        <span id="favori-sayac">Favori mekan sayısı: 0</span>
+      </div>
+
+      <div class="kart-izgara">
+        <article class="kart mekan-karti" data-kategori="tarihi">
+          <div>
+            <figure>
+              <img src="images/ayasofya.jpg" alt="Ayasofya dış cephe görünümü" width="400">
+              <figcaption>Fatih — Tarihi Yarımada</figcaption>
+            </figure>
+            <span class="kart-etiket">Tarihi Yapılar</span>
+            <h3>Ayasofya-i Kebir Cami-i Şerifi</h3>
+            <p>537 yılında inşa edilen anıtsal yapı, devasa kubbesi ve tarihi mozaikleriyle dünya mimarlık tarihinin başyapıtlarındandır.</p>
+          </div>
+          <div class="kart-alt">
+            <button type="button" class="buton-ikincil favori-buton">Favoriye Ekle</button>
+          </div>
+        </article>
+
+        <article class="kart mekan-karti" data-kategori="tarihi">
+          <div>
+            <figure>
+              <img src="images/sultanahmet.jpg" alt="Sultanahmet Camii altı minaresi ve avlusu" width="400">
+              <figcaption>Sultanahmet — Fatih</figcaption>
+            </figure>
+            <span class="kart-etiket">Tarihi Yapılar</span>
+            <h3>Sultanahmet Camii</h3>
+            <p>İç mekanındaki İznik çinileri nedeniyle "Mavi Cami" olarak da bilinen yapı, altı minaresiyle İstanbul siluetinin parçasıdır.</p>
+          </div>
+          <div class="kart-alt">
+            <button type="button" class="buton-ikincil favori-buton">Favoriye Ekle</button>
+          </div>
+        </article>
+
+        <article class="kart mekan-karti" data-kategori="manzara">
+          <div>
+            <figure>
+              <img src="images/galata.jpg" alt="Galata Kulesi tarihi taş kule yapısı" width="400">
+              <figcaption>Galata — Beyoğlu</figcaption>
+            </figure>
+            <span class="kart-etiket">Boğaz ve Manzara</span>
+            <h3>Galata Kulesi</h3>
+            <p>1348 yılında Cenevizliler tarafından inşa edilen kule, 360 derecelik İstanbul manzarasıyla ünlüdür.</p>
+          </div>
+          <div class="kart-alt">
+            <button type="button" class="buton-ikincil favori-buton">Favoriye Ekle</button>
+          </div>
+        </article>
+
+        <article class="kart mekan-karti" data-kategori="manzara">
+          <div>
+            <figure>
+              <img src="images/kiz-kulesi.jpg" alt="Üsküdar açıklarında Kız Kulesi" width="400">
+              <figcaption>Salacak — Üsküdar</figcaption>
+            </figure>
+            <span class="kart-etiket">Boğaz ve Manzara</span>
+            <h3>Kız Kulesi</h3>
+            <p>Boğaz'ın güney girişindeki kayalık ada üzerinde yer alan tarihi kuleye Salacak veya Karaköy'den teknelerle ulaşılabilir.</p>
+          </div>
+          <div class="kart-alt">
+            <button type="button" class="buton-ikincil favori-buton">Favoriye Ekle</button>
+          </div>
+        </article>
+
+        <article class="kart mekan-karti" data-kategori="manzara">
+          <div>
+            <figure>
+              <img src="images/bogaz.jpg" alt="İstanbul Boğazı deniz ve kıyı manzarası" width="400">
+              <figcaption>Boğaziçi Hattı</figcaption>
+            </figure>
+            <span class="kart-etiket">Boğaz ve Manzara</span>
+            <h3>İstanbul Boğazı</h3>
+            <p>Karadeniz ile Marmara Denizi'ni birbirine bağlayan Boğaz, Şehir Hatları vapurlarıyla hem ekonomik hem keyifli bir rota sunar.</p>
+          </div>
+          <div class="kart-alt">
+            <button type="button" class="buton-ikincil favori-buton">Favoriye Ekle</button>
+          </div>
+        </article>
+
+        <article class="kart mekan-karti" data-kategori="kultur">
+          <div>
+            <figure>
+              <img src="images/kapalicarsi.jpg" alt="Kapalıçarşı tarihi kubbeli koridorları ve dükkanları" width="400">
+              <figcaption>Beyazıt — Fatih</figcaption>
+            </figure>
+            <span class="kart-etiket">Kültür ve Çarşı</span>
+            <h3>Kapalıçarşı</h3>
+            <p>15. yüzyılda kurulan dünyanın en eski ve en büyük kapalı çarşılarından biridir; el sanatları, halı ve baharat dükkanlarıyla ünlüdür.</p>
+          </div>
+          <div class="kart-alt">
+            <button type="button" class="buton-ikincil favori-buton">Favoriye Ekle</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Semantik HTML Tablosu (Ders 5: caption, thead, tbody, tfoot, scope, rowspan, colspan) -->
+    <section id="ulasim-tablosu" class="bolum">
+      <h2>Mekan Ulaşım ve Önerilen Gezi Süresi Tablosu</h2>
+      <p>Toplu taşıma hatları ve önerilen ziyaret sürelerini aşağıdaki tablodan karşılaştırabilirsiniz.</p>
+
+      <div class="tablo-kapsayici">
+        <table>
+          <caption>İstanbul Önemli Gezi Noktaları Ulaşım ve Süre Planı</caption>
+          <thead>
+            <tr>
+              <th scope="col">Bölge</th>
+              <th scope="col">Mekan</th>
+              <th scope="col">Toplu Taşıma Hattı</th>
+              <th scope="col">Önerilen Süre</th>
+              <th scope="col">Tahmini Gider</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" rowspan="3">Tarihi Yarımada</th>
+              <td>Ayasofya-i Kebir Cami-i Şerifi</td>
+              <td>T1 Tramvay (Sultanahmet)</td>
+              <td>1,5 saat</td>
+              <td>Ücretsiz / Ziyaretçi alanı tarifeli</td>
+            </tr>
+            <tr>
+              <td>Sultanahmet Camii</td>
+              <td>T1 Tramvay (Sultanahmet)</td>
+              <td>1 saat</td>
+              <td>Ücretsiz</td>
+            </tr>
+            <tr>
+              <td>Kapalıçarşı</td>
+              <td>T1 Tramvay (Beyazıt-Kapalıçarşı)</td>
+              <td>2 saat</td>
+              <td>Ücretsiz giriş</td>
+            </tr>
+            <tr>
+              <th scope="row" rowspan="2">Beyoğlu ve Boğaz</th>
+              <td>Galata Kulesi</td>
+              <td>M2 Metro (Şişhane) / T2 Tünel</td>
+              <td>1,5 saat</td>
+              <td>Müze bileti</td>
+            </tr>
+            <tr>
+              <td>Boğaz Vapur Turu</td>
+              <td>Eminönü / Karaköy İskelesi</td>
+              <td>2 saat</td>
+              <td>İstanbulkart / Vapur bileti</td>
+            </tr>
+            <tr>
+              <th scope="row">Üsküdar</th>
+              <td>Kız Kulesi</td>
+              <td>M5 Metro / Marmaray (Üsküdar) + Tekne</td>
+              <td>1,5 saat</td>
+              <td>Tekne + Müze bileti</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th colspan="3" scope="row">Tam Gün Önerilen Toplam Gezi Süresi ve Temel Ulaşım</th>
+              <td>9,5 saat</td>
+              <td><a href="gezi-plani.html#gezi-hesaplayici">Bütçe Hesapla</a></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tam Görsel ve Medya Kaynakçası (Kullanıcının Özel İsteği) -->
+    <section id="kaynakca" class="bolum">
+      <h2>Görsel ve Medya Kaynakçası</h2>
+      <p>Projede kullanılan tüm yerel görseller (<code>images/</code>) ve medya dosyaları (<code>media/</code>) açık lisans koşullarına uygun olarak Wikimedia Commons üzerinden temin edilmiştir. Her eser için dosya adı, oluşturan, lisans ve özgün kaynak bağlantısı aşağıda listelenmiştir.</p>
+
+      <ol class="kaynak-listesi">
+        <li>
+          <strong><code>images/bogaz.jpg</code> — İstanbul Boğazı:</strong><br>
+          Eser: <em>Bosphorus, Istanbul (P1100297).jpg</em> | Yazar: Matti Blume | Lisans: CC BY-SA 4.0<br>
+          Kaynak: <a href="https://commons.wikimedia.org/wiki/File:Bosphorus,_Istanbul_(P1100297).jpg" target="_blank" rel="noopener noreferrer">https://commons.wikimedia.org/wiki/File:Bosphorus,_Istanbul_(P1100297).jpg</a>
+        </li>
+        <li>
+          <strong><code>images/ayasofya.jpg</code> — Ayasofya:</strong><br>
+          Eser: <em>Exterior of Hagia Sophia-.jpg</em> | Yazar: Yair Haklai | Lisans: CC BY-SA 4.0<br>
+          Kaynak: <a href="https://commons.wikimedia.org/wiki/File:Exterior_of_Hagia_Sophia-.jpg" target="_blank" rel="noopener noreferrer">https://commons.wikimedia.org/wiki/File:Exterior_of_Hagia_Sophia-.jpg</a>
+        </li>
+        <li>
+          <strong><code>images/galata.jpg</code> — Galata Kulesi:</strong><br>
+          Eser: <em>The Galata Tower.jpg</em> | Yazar: Vogueeatss | Lisans: CC BY-SA 4.0<br>
+          Kaynak: <a href="https://commons.wikimedia.org/wiki/File:The_Galata_Tower.jpg" target="_blank" rel="noopener noreferrer">https://commons.wikimedia.org/wiki/File:The_Galata_Tower.jpg</a>
+        </li>
+        <li>
+          <strong><code>images/kiz-kulesi.jpg</code> — Kız Kulesi:</strong><br>
+          Eser: <em>Istanbul asv2020-02 img53 Maiden's Tower.jpg</em> | Yazar: A.Savin | Lisans: Free Art License (FAL)<br>
+          Kaynak: <a href="https://commons.wikimedia.org/wiki/File:Istanbul_asv2020-02_img53_Maiden%27s_Tower.jpg" target="_blank" rel="noopener noreferrer">https://commons.wikimedia.org/wiki/File:Istanbul_asv2020-02_img53_Maiden%27s_Tower.jpg</a>
+        </li>
+        <li>
+          <strong><code>images/sultanahmet.jpg</code> — Sultanahmet Camii:</strong><br>
+          Eser: <em>Blue Mosque, Istanbul.jpg</em> | Yazar: inyucho | Lisans: CC BY 2.0<br>
+          Kaynak: <a href="https://commons.wikimedia.org/wiki/File:Blue_Mosque,_Istanbul.jpg" target="_blank" rel="noopener noreferrer">https://commons.wikimedia.org/wiki/File:Blue_Mosque,_Istanbul.jpg</a>
+        </li>
+        <li>
+          <strong><code>images/kapalicarsi.jpg</code> — Kapalıçarşı:</strong><br>
+          Eser: <em>Grand Bazaar, Istanbul 3.jpg</em> | Yazar: Slyronit | Lisans: CC BY-SA 4.0<br>
+          Kaynak: <a href="https://commons.wikimedia.org/wiki/File:Grand_Bazaar,_Istanbul_3.jpg" target="_blank" rel="noopener noreferrer">https://commons.wikimedia.org/wiki/File:Grand_Bazaar,_Istanbul_3.jpg</a>
+        </li>
+        <li>
+          <strong><code>media/istanbul-ses.ogg</code> — İstanbul Telaffuz Ses Kaydı:</strong><br>
+          Eser: <em>Istanbul pronunciation.ogg</em> | Yazar: Pinar Aksoy | Lisans: CC BY-SA 4.0<br>
+          Kaynak: <a href="https://commons.wikimedia.org/wiki/File:Istanbul_pronunciation.ogg" target="_blank" rel="noopener noreferrer">https://commons.wikimedia.org/wiki/File:Istanbul_pronunciation.ogg</a>
+        </li>
+        <li>
+          <strong><code>media/bogaz-vapur.webm</code> — Boğaz'da Vapur Videosu:</strong><br>
+          Eser: <em>A ferry in the Bosphorus 20251015.webm</em> | Yazar: Kurmanbek | Lisans: CC BY-SA 4.0<br>
+          Kaynak: <a href="https://commons.wikimedia.org/wiki/File:A_ferry_in_the_Bosphorus_20251015.webm" target="_blank" rel="noopener noreferrer">https://commons.wikimedia.org/wiki/File:A_ferry_in_the_Bosphorus_20251015.webm</a>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="alt-bilgi-ic">
+      <div>
+        <p><strong>2415G2003 Web Tasarımına Giriş</strong> — İstanbul Gezi Rehberi Dönem Projesi</p>
+        <p>Plan oluşturmak için <a href="gezi-plani.html">Gezi Planı ve İletişim</a> sayfasına geçebilirsiniz.</p>
+      </div>
+      <div>
+        <p>İletişim: <a href="mailto:rajaanaeem@esenyurt.edu.tr">rajaanaeem@esenyurt.edu.tr</a></p>
+        <p>Görsel Kaynakları: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

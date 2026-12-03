@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İstanbul Gezi Rehberi - Ana Sayfa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <header id="ana-baslik">
+    <div class="ust-kapsayici">
+      <div class="site-kimlik">
+        <h1>İstanbul Gezi Rehberi</h1>
+        <p>2415G2003 Web Tasarımına Giriş Dönem Projesi</p>
+      </div>
+      <button type="button" id="menu-dugmesi" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+      <nav id="ana-menu" aria-label="Ana Sayfa Menüsü">
+        <a href="index.html" class="aktif">Ana Sayfa</a>
+        <a href="gezilecek-yerler.html">Gezilecek Yerler</a>
+        <a href="gezi-plani.html">Gezi Planı ve İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+ 
+  <div class="alt-nav">
+    <div class="alt-nav-ic">
+      <span class="alt-nav-baslik">Sayfa İçi Gezinme:</span>
+      <a href="#hakkinda">İstanbul Hakkında</a>
+      <a href="#one-cikanlar">Öne Çıkan Duraklar</a>
+      <a href="#medya">Ses ve Video</a>
+      <a href="#kaynakca">Görsel Kaynakçası</a>
+    </div>
+  </div>
+
+  <main>
+    
+    <section class="hero">
+      <h2>İki Kıtayı Birleştiren Şehir: İstanbul</h2>
+      <p>Tarihi yarımadadan Boğaz esintisine, kültürel çarşılardan seyir kulelerine kadar İstanbul keşif rotanızı adım adım planlayın.</p>
+      <a class="buton" href="gezilecek-yerler.html" title="İstanbul gezilecek yerler listesine git">Gezilecek Yerleri Keşfet</a>
+    </section>
+
+    
+    <section id="hakkinda" class="bolum">
+      <h2>İstanbul Hakkında</h2>
+      <div class="iki-sutun">
+        <div class="sutun-esnek">
+          <p><strong>İstanbul</strong>, Asya ve Avrupa kıtalarını birleştiren konumu, binlerce yıllık tarihi ve kültürel çeşitliliğiyle dünyanın en önemli şehirlerinden biridir. Bizans ve Osmanlı dönemlerinden kalan yapılar, günümüzün canlı şehir yaşamıyla bir arada bulunur.</p>
+          <p>Bu rehber, <em>Web Tasarımına Giriş</em> dersi kapsamında hazırlanan HTML, CSS ve JavaScript uygulamalarını bir araya getirerek ziyaretçilere pratik gezi bilgisi sunar.</p>
+
+          <h3>Şehrin Öne Çıkan Özellikleri</h3>
+          <ul>
+            <li>Tarihi Yarımada'da müze, cami ve saray yürüyüş rotaları</li>
+            <li>İstanbul Boğazı boyunca vapur seferleri ve kıyı manzaraları</li>
+            <li>Galata ve Kapalıçarşı çevresinde kültür ve gastronomi durakları</li>
+          </ul>
+
+          <h3>İlk Kez Gelenler İçin 3 Adımlı Rota</h3>
+          <ol>
+            <li>Sabah saatlerinde Tarihi Yarımada duraklarını gezin.</li>
+            <li>Öğleden sonra Galata ve Karaköy hattında yürüyüş yapın.</li>
+            <li>Gün batımında Boğaz vapuruyla Üsküdar veya Beşiktaş'a geçin.</li>
+          </ol>
+        </div>
+
+        <div class="sutun-esnek">
+          <figure class="medya-cerceve">
+            <a href="gezilecek-yerler.html" title="Gezilecek yerler sayfasına gitmek için görsele tıklayın">
+              <img src="images/bogaz.jpg" alt="İstanbul Boğazı ve kıyı şeridi panoramik manzarası" width="500">
+            </a>
+            <figcaption>İstanbul Boğazı manzarası — detayları görmek için görsele tıklayabilirsiniz.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="one-cikanlar" class="bolum">
+      <h2>Öne Çıkan Duraklar</h2>
+      <p>İlk ziyaretinizde mutlaka görmeniz gereken üç simge nokta aşağıda yer almaktadır.</p>
+
+      <div class="kart-izgara">
+        <article class="kart">
+          <div>
+            <figure>
+              <img src="images/ayasofya.jpg" alt="Ayasofya dış cephe ve kubbe görünümü" width="400">
+              <figcaption>Sultanahmet Meydanı, Fatih</figcaption>
+            </figure>
+            <span class="kart-etiket">Tarihi Yapı</span>
+            <h3>Ayasofya-i Kebir Cami-i Şerifi</h3>
+            <p>Bizans döneminden günümüze ulaşan görkemli kubbesi ve tarihi dokusuyla İstanbul'un en çok ziyaret edilen yapısıdır.</p>
+          </div>
+          <div class="kart-alt">
+            <a class="buton-ikincil" href="gezilecek-yerler.html#mekan-listesi">Detayları Gör</a>
+          </div>
+        </article>
+
+        <article class="kart">
+          <div>
+            <figure>
+              <img src="images/galata.jpg" alt="Galata Kulesi taş gövdesi ve konik çatısı" width="400">
+              <figcaption>Galata, Beyoğlu</figcaption>
+            </figure>
+            <span class="kart-etiket">Seyir ve Manzara</span>
+            <h3>Galata Kulesi</h3>
+            <p>Orta Çağ'dan kalma kule, Haliç ve Boğaz'ı tepeden izlemek isteyen gezginler için eşsiz bir seyir noktası sunar.</p>
+          </div>
+          <div class="kart-alt">
+            <a class="buton-ikincil" href="gezilecek-yerler.html#mekan-listesi">Detayları Gör</a>
+          </div>
+        </article>
+
+        <article class="kart">
+          <div>
+            <figure>
+              <img src="images/kiz-kulesi.jpg" alt="İstanbul Boğazı ortasında Kız Kulesi görünümü" width="400">
+              <figcaption>Salacak Açıkları, Üsküdar</figcaption>
+            </figure>
+            <span class="kart-etiket">Boğaz Simgesi</span>
+            <h3>Kız Kulesi</h3>
+            <p>Üsküdar açıklarındaki küçük ada üzerine kurulu kule, efsaneleri ve gün batımı manzarasıyla tanınır.</p>
+          </div>
+          <div class="kart-alt">
+            <a class="buton-ikincil" href="gezilecek-yerler.html#mekan-listesi">Detayları Gör</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section id="medya" class="bolum">
+      <h2>İstanbul'u Dinle ve İzle</h2>
+      <p>Şehrin telaffuzunu dinleyebilir ve İstanbul Boğazı'nda vapur yolculuğu görüntüsünü izleyebilirsiniz.</p>
+
+      <div class="iki-sutun">
+        <div class="sutun-esnek">
+          <figure class="medya-cerceve">
+            <h3>Şehir Adı Ses Kaydı</h3>
+            <audio controls>
+              <source src="media/istanbul-ses.ogg" type="audio/ogg">
+              Tarayıcınız HTML5 ses etiketini desteklemiyor.
+            </audio>
+            <figcaption>Türkçe "İstanbul" telaffuzu ses kaydı (Pinar Aksoy, CC BY-SA 4.0).</figcaption>
+          </figure>
+        </div>
+
+        <div class="sutun-esnek">
+          <figure class="medya-cerceve">
+            <h3>Boğaz'da Vapur Yolculuğu</h3>
+            <video width="640" controls poster="images/bogaz.jpg">
+              <source src="media/bogaz-vapur.webm" type="video/webm">
+              Tarayıcınız HTML5 video etiketini desteklemiyor.
+            </video>
+            <figcaption>İstanbul Boğazı'nda vapur seyri videosu (Kurmanbek, CC BY-SA 4.0).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="kaynakca" class="bolum">
+      <h2>Görsel ve Medya Kaynakçası</h2>
+      <p>Bu sayfada kullanılan tüm görsel, ses ve video dosyaları açık lisanslı Wikimedia Commons kaynaklarından alınmıştır. Tüm görsellerin tam listesi ve lisans bağlantıları <a href="gezilecek-yerler.html#kaynakca">Gezilecek Yerler sayfasındaki Kaynakça bölümünde</a> yer almaktadır.</p>
+      <ul class="kaynak-listesi">
+        <li><strong>Hero ve Boğaz Görseli (<code>images/bogaz.jpg</code>):</strong> Matti Blume, <em>Bosphorus, Istanbul (P1100297).jpg</em>, CC BY-SA 4.0 — <a href="https://commons.wikimedia.org/wiki/File:Bosphorus,_Istanbul_(P1100297).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons Sayfası</a></li>
+        <li><strong>Ses Kaydı (<code>media/istanbul-ses.ogg</code>):</strong> Pinar Aksoy, <em>Istanbul pronunciation.ogg</em>, CC BY-SA 4.0 — <a href="https://commons.wikimedia.org/wiki/File:Istanbul_pronunciation.ogg" target="_blank" rel="noopener noreferrer">Wikimedia Commons Sayfası</a></li>
+        <li><strong>Video Kaydı (<code>media/bogaz-vapur.webm</code>):</strong> Kurmanbek, <em>A ferry in the Bosphorus 20251015.webm</em>, CC BY-SA 4.0 — <a href="https://commons.wikimedia.org/wiki/File:A_ferry_in_the_Bosphorus_20251015.webm" target="_blank" rel="noopener noreferrer">Wikimedia Commons Sayfası</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="alt-bilgi-ic">
+      <div>
+        <p><strong>2415G2003 Web Tasarımına Giriş</strong> — İstanbul Gezi Rehberi Dönem Projesi</p>
+        <p>Kaynakça ve görsel lisans bilgileri için <a href="gezilecek-yerler.html#kaynakca">Görsel Kaynakçası</a> sayfasını inceleyebilirsiniz.</p>
+      </div>
+      <div>
+        <p>İletişim: <a href="mailto:rajaanaeem@esenyurt.edu.tr">rajaanaeem@esenyurt.edu.tr</a></p>
+        <p>Resmi Bilgi: <a href="https://www.kulturportali.gov.tr" target="_blank" rel="noopener noreferrer">Türkiye Kültür Portalı</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

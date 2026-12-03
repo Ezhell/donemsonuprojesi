@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İstanbul Gezi Rehberi - Gezi Planı ve İletişim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Üst Başlık ve Ana Navigasyon -->
+  <header id="ana-baslik">
+    <div class="ust-kapsayici">
+      <div class="site-kimlik">
+        <h1>İstanbul Gezi Rehberi</h1>
+        <p>Günlük Maliyet Hesaplayıcı ve Gezi Talebi Formu</p>
+      </div>
+      <button type="button" id="menu-dugmesi" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+      <nav id="ana-menu" aria-label="Ana Sayfa Menüsü">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="gezilecek-yerler.html">Gezilecek Yerler</a>
+        <a href="gezi-plani.html" class="aktif">Gezi Planı ve İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sayfa İçi Hızlı Gezinme -->
+  <div class="alt-nav">
+    <div class="alt-nav-ic">
+      <span class="alt-nav-baslik">Sayfa İçi Gezinme:</span>
+      <a href="#gezi-hesaplayici">Maliyet Hesaplayıcı</a>
+      <a href="#hazirlik-listesi">Gezi Hazırlık Listesi</a>
+      <a href="#iletisim-formu">Gezi Planı Formu</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Günlük Gezi Maliyeti Hesaplayıcı (JS Etkileşimi 2) -->
+    <section id="gezi-hesaplayici" class="bolum">
+      <h2>Günlük Gezi Maliyeti Hesaplayıcı</h2>
+      <p>İstanbul seyahatinizin tahmini toplam bütçesini hesaplamak için gün sayısı, kişi sayısı ve bütçe tercihlerinizi seçiniz.</p>
+
+      <form id="maliyet-formu" class="form-duzen">
+        <div class="iki-sutun">
+          <div class="sutun-esnek form-alan">
+            <label for="gun-sayisi">Gezi Süresi (Gün, 1–14):</label>
+            <input type="number" id="gun-sayisi" name="gunSayisi" min="1" max="14" value="3" required>
+          </div>
+
+          <div class="sutun-esnek form-alan">
+            <label for="kisi-sayisi">Kişi Sayısı (1–10):</label>
+            <input type="number" id="kisi-sayisi" name="kisiSayisi" min="1" max="10" value="2" required>
+          </div>
+        </div>
+
+        <div class="form-alan">
+          <label for="butce-seviyesi">Konaklama ve Yeme-İçme Seviyesi (Kişi Başı / Günlük):</label>
+          <select id="butce-seviyesi" name="butceSeviyesi">
+            <option value="1200">Ekonomik Plan (1.200 TL / gün)</option>
+            <option value="2200" selected>Orta Plan (2.200 TL / gün)</option>
+            <option value="4000">Konforlu Plan (4.000 TL / gün)</option>
+          </select>
+        </div>
+
+        <div class="onay-satiri">
+          <input type="checkbox" id="vapur-turu" name="vapurTuru">
+          <label for="vapur-turu">Boğaz Vapur Turu Ekle (+350 TL / kişi)</label>
+        </div>
+
+        <div class="onay-satiri">
+          <input type="checkbox" id="muze-kart" name="muzeKart">
+          <label for="muze-kart">Müze Giriş Paketi Ekle (+600 TL / kişi)</label>
+        </div>
+
+        <div>
+          <button type="submit" class="buton">Maliyeti Hesapla</button>
+        </div>
+      </form>
+
+      <div id="hesap-sonucu" class="sonuc-kutusu" aria-live="polite">
+        Maliyeti görmek için yukarıdaki değerleri seçip <strong>Maliyeti Hesapla</strong> butonuna basınız.
+      </div>
+    </section>
+
+    <!-- Gezi Hazırlık Listesi -->
+    <section id="hazirlik-listesi" class="bolum">
+      <h2>Seyahat Öncesi Hazırlık ve Resmi Kaynaklar</h2>
+      <div class="iki-sutun">
+        <div class="sutun-esnek">
+          <h3>Yola Çıkmadan Önce</h3>
+          <ol>
+            <li>Toplu taşıma için İstanbulkart edinin veya mobil uygulama üzerinden bakiye yükleyin.</li>
+            <li>Müze ve tarihi yapıların güncel ziyaret saatlerini kontrol edin.</li>
+            <li>Rahat yürüyüş ayakkabısı ve mevsime uygun kıyafet hazırlayın.</li>
+          </ol>
+        </div>
+
+        <div class="sutun-esnek">
+          <h3>Faydalı Resmi Bağlantılar</h3>
+          <ul>
+            <li><a href="https://iett.istanbul" target="_blank" rel="noopener noreferrer">İETT İstanbul Toplu Taşıma Hatları</a></li>
+            <li><a href="https://www.sehirhatlari.istanbul" target="_blank" rel="noopener noreferrer">Şehir Hatları Vapur Seferleri</a></li>
+            <li><a href="https://www.kulturportali.gov.tr" target="_blank" rel="noopener noreferrer">T.C. Kültür ve Turizm Bakanlığı Kültür Portalı</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gezi Planı ve İletişim Formu (JS Etkileşimi 3 + Erişilebilir Form Doğrulama) -->
+    <section id="iletisim-formu" class="bolum">
+      <h2>Kişisel Gezi Planı Talebi ve İletişim Formu</h2>
+      <p>Kendi rotanız için öneri almak veya sorularınızı iletmek için aşağıdaki formu doldurabilirsiniz.</p>
+
+      <form id="gezi-formu" class="form-duzen" novalidate>
+        <div class="iki-sutun">
+          <div class="sutun-esnek form-alan">
+            <label for="ad-soyad">Ad Soyad:</label>
+            <input type="text" id="ad-soyad" name="adSoyad" placeholder="Örn: Ayşe Yılmaz" required minlength="3">
+          </div>
+
+          <div class="sutun-esnek form-alan">
+            <label for="eposta">E-posta Adresi:</label>
+            <input type="email" id="eposta" name="eposta" placeholder="ornek@esenyurt.edu.tr" required>
+          </div>
+        </div>
+
+        <div class="iki-sutun">
+          <div class="sutun-esnek form-alan">
+            <label for="tarih">Planlanan Gezi Tarihi:</label>
+            <input type="date" id="tarih" name="tarih" required>
+          </div>
+
+          <div class="sutun-esnek form-alan">
+            <label for="bolge">Öncelikli Bölge Seçimi:</label>
+            <select id="bolge" name="bolge" required>
+              <option value="">-- Lütfen bölge seçiniz --</option>
+              <option value="Tarihi Yarımada">Tarihi Yarımada (Fatih / Sultanahmet)</option>
+              <option value="Beyoğlu ve Galata">Beyoğlu ve Galata</option>
+              <option value="Boğaziçi ve Üsküdar">Boğaziçi ve Üsküdar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-alan">
+          <label for="mesaj">Gezi Notlarınız ve Özel İstekleriniz:</label>
+          <textarea id="mesaj" name="mesaj" rows="4" placeholder="Görmek istediğiniz yerleri ve beklentilerinizi yazınız (en az 10 karakter)..." required minlength="10"></textarea>
+        </div>
+
+        <div class="onay-satiri">
+          <input type="checkbox" id="kvkk-onay" name="kvkkOnay" required>
+          <label for="kvkk-onay">Form bilgilerinin dönem projesi kapsamında işlenmesini onaylıyorum.</label>
+        </div>
+
+        <div>
+          <button type="submit" class="buton">Gezi Planını Gönder</button>
+        </div>
+      </form>
+
+      <div id="form-bildirim" class="sonuc-kutusu" aria-live="polite">
+        Formu doldurup gönderdiğinizde doğrulama sonucu burada görüntülenecektir.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="alt-bilgi-ic">
+      <div>
+        <p><strong>2415G2003 Web Tasarımına Giriş</strong> — İstanbul Gezi Rehberi Dönem Projesi</p>
+        <p>Kullanılan görsellerin lisans ve kaynakları için <a href="gezilecek-yerler.html#kaynakca">Görsel Kaynakçası</a> bölümüne bakabilirsiniz.</p>
+      </div>
+      <div>
+        <p>İletişim: <a href="mailto:rajaanaeem@esenyurt.edu.tr">rajaanaeem@esenyurt.edu.tr</a></p>
+        <p>Üniversite: <a href="https://www.esenyurt.edu.tr" target="_blank" rel="noopener noreferrer">İstanbul Esenyurt Üniversitesi</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
